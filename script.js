@@ -1,11 +1,12 @@
+/* v3: files at repo root, falls back to assets/ folders */
 /* ========= EDIT ME ========= */
 const CFG={
   unlock:'2026-12-10T00:00:00+05:30',            // birthday unlock moment (IST). Change this line to unlock earlier/later.
-  musicFile:'assets/audio/music.mp3',            // put your legally owned audio here
+  musicFile:'music.mp3',            // put your legally owned audio here
   photos:[
-    {src:'assets/images/photo1.jpg',cap:'My favourite smile in the entire world.'},
-    {src:'assets/images/photo2.jpg',cap:'Madam Ji, aap itni pyaari kyun ho?'},
-    {src:'assets/images/photo3.jpg',cap:'How can someone be this beautiful?'}],
+    {src:'photo1.jpg',cap:'My favourite smile in the entire world.'},
+    {src:'photo2.jpg',cap:'Madam Ji, aap itni pyaari kyun ho?'},
+    {src:'photo3.jpg',cap:'How can someone be this beautiful?'}],
   reasons:['Your beautiful smile.','The happiness your messages bring me.','The way you make ordinary moments special.','Your beautiful eyes.','Your presence in my life.','The excitement of talking to you.','The little things that remind me of you.','Our journey since Class 9.','The day you said YES.','The comfort of knowing you are there.','Your dreams and ambitions.','Your uniqueness.','The memories we already share.','The memories we have yet to create.','The way distance makes me value our time.','The happiness I feel when you are happy.','The future moments I look forward to.','The person you are.','Simply because you are Abhilasha — my Kuchu Puchu.'],
   infinite:'Infinite reasons. I could never finish this list.',
   dreams:[['🌙','Meeting after being apart'],['🤗','A long-awaited hug'],['🤝','Walking hand in hand'],['🎂','Birthdays together'],['🌇','Watching a sunset'],['✈️','Travelling together'],['📸','Our first couple photo'],['💞','Making beautiful memories']]
@@ -18,7 +19,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 /* photos with graceful fallback */
 const ph=i=>CFG.photos[i%CFG.photos.length].src;
 const fallback="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a1d7a"/><stop offset="1" stop-color="#c9376f"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><circle cx="150" cy="150" r="52" fill="#ffffff33"/><path d="M60 360q90-170 180 0z" fill="#ffffff33"/><text x="150" y="388" text-anchor="middle" font-size="16" fill="#fff" font-family="Georgia">Add her photo here</text></svg>');
-function bindImg(img,src){img.onerror=()=>{img.onerror=null;img.src=fallback};img.loading='lazy';img.decoding='async';img.src=src}
+function bindImg(img,src){let t=0;img.onerror=()=>{if(!t++){img.src=src.includes('/')?src.split('/').pop():'assets/images/'+src}else{img.onerror=null;img.src=fallback}};img.loading='lazy';img.decoding='async';img.src=src}
 $$('img[data-photo]').forEach(i=>bindImg(i,ph(+i.dataset.photo)));
 const ring=$('#ring');CFG.photos.forEach((p,i)=>{const d=document.createElement('div');d.className='pol';d.style.setProperty('--a',i*360/CFG.photos.length+'deg');d.innerHTML='<img alt="Abhilasha"><span></span>';d.querySelector('span').textContent=p.cap;bindImg(d.querySelector('img'),p.src);ring.append(d)});
 ring.onclick=()=>ring.classList.toggle('pause');
@@ -44,7 +45,7 @@ let ambient;function startAmbient(){if(!RM&&!ambient){hearts(8);ambient=setInter
 /* music */
 const aud=$('#aud');let fade;
 aud.src=CFG.musicFile;
-aud.addEventListener('error',()=>{$('#song').textContent='Add assets/audio/music.mp3'});
+aud.addEventListener('error',()=>{if(!aud.dataset.t){aud.dataset.t=1;aud.src='assets/audio/music.mp3';play();return}$('#song').textContent='Add assets/audio/music.mp3'});
 function play(){aud.volume=0;aud.play().then(()=>{$('#player').classList.add('playing');$('#pp').textContent='❚❚';clearInterval(fade);fade=setInterval(()=>{const v=+$('#vol').value;aud.volume=Math.min(v,aud.volume+.05);if(aud.volume>=v)clearInterval(fade)},150)}).catch(()=>{})}
 function pause(){aud.pause();$('#player').classList.remove('playing');$('#pp').textContent='▶'}
 $('#pp').onclick=()=>aud.paused?play():pause();$('#vol').oninput=e=>aud.volume=+e.target.value;

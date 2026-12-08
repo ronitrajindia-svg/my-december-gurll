@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 19th Birthday, Abhilasha ♡</title>
+<meta name="theme-color" content="#120a2a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fx"></canvas><div id="hearts"></div><div id="toast" role="status"></div>
+
+<!-- OPENING -->
+<section id="intro" class="scene">
+  <button id="tap" class="tap">Tap to begin ♡</button>
+  <div class="lines" id="introLines">
+    <p>Out of billions of people...</p><p>Out of thousands of moments...</p><p>Life somehow brought me to you.</p><p>And today is the birthday of my favourite person.</p>
+  </div>
+  <div id="hero" class="hero">
+    <div class="portrait"><img data-photo="0" alt="Abhilasha"></div>
+    <h1>Happy 19th Birthday, Abhilasha!</h1>
+    <p class="sub">To my favourite notification, my favourite person, and my favourite part of every day.</p>
+    <button class="glow" id="begin">Begin Our Little Movie ♡</button>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="scene hidden">
+  <p class="script">Madam Ji, something beautiful is almost here...</p>
+  <div class="cd"><div><b id="cd-d">0</b>days</div><div><b id="cd-h">0</b>hours</div><div><b id="cd-m">0</b>minutes</div><div><b id="cd-s">0</b>seconds</div></div>
+  <p class="soft">Unlocks at midnight, 10 December 2026 (IST)</p>
+</section>
+
+<main id="story" class="hidden">
+  <section class="scene" id="bday">
+    <p class="script big">The world became a little more beautiful 19 years ago.</p>
+    <p class="soft">Scroll down, Bbu. This is all for you ↓</p>
+  </section>
+
+  <section class="scene" id="timeline">
+    <h2>Our Story</h2>
+    <div class="tl">
+      <article class="glass rv"><time>1 September 2021</time><h3>The Day It All Started</h3><p>It was the first day of my school, when I saw Abhilasha for the first time. We were classmates in Class 9. At that time, I had no idea that this girl would become such an important part of my life.</p></article>
+      <article class="glass rv"><time>4 February 2022</time><h3>My First Proposal</h3><p>This was the day I expressed my feelings to her for the first time. Our relationship didn't begin that day, but my feelings for her were real.</p></article>
+      <article class="glass rv"><time>4 June 2025</time><h3>The Beginning of Our Conversations</h3><p>After years of knowing each other, we finally started talking. A new chapter of our story began.</p></article>
+      <article class="glass rv"><time>25 August 2026</time><h3>She Said YES</h3><p>The most special day of our love story. Abhilasha accepted my feelings, and we officially became a couple.</p></article>
+      <article class="glass rv"><time>10 December 2026</time><h3>Her Special Day</h3><p>Today is her 19th birthday and the first birthday we are celebrating since officially becoming a couple.</p></article>
+    </div>
+    <p class="script rv">2021 mein tumhe pehli baar dekha tha, aur 2026 mein tum meri zindagi ka sabse khoobsurat hissa ban gayi.</p>
+  </section>
+
+  <section class="scene" id="gallery">
+    <h2>The Girl Behind My Smile</h2>
+    <div class="stage"><div class="ring" id="ring"></div></div>
+    <p class="soft">The face that makes my ordinary days special. ♡</p>
+    <button class="egg" data-msg="I love you, Bacchaa." style="right:8%;top:18%">♡</button>
+  </section>
+
+  <section class="scene" id="moon">
+    <h2>Under the Same Moon</h2>
+    <svg class="moonsvg" viewBox="0 0 400 200" aria-hidden="true">
+      <circle cx="200" cy="48" r="30" fill="#fff6dc" opacity=".95"/><circle cx="200" cy="48" r="46" fill="#ffe9a8" opacity=".12"/>
+      <path id="link" d="M62 150 Q200 20 338 150" fill="none" stroke="#ff7eb6" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>
+      <text x="200" y="104" text-anchor="middle" font-size="26" fill="#ff5c9d" class="beat">♥</text>
+      <g fill="#e9d8ff"><circle cx="62" cy="150" r="9"/><path d="M48 190q14-34 28 0z"/><circle cx="338" cy="150" r="9"/><path d="M324 190q14-34 28 0z"/></g>
+    </svg>
+    <div class="seq" id="moonLines"><p>Different places.</p><p>Different surroundings.</p><p>Different routines.</p><p>But the same moon, the same sky...</p><p>And a love that distance cannot measure.</p></div>
+    <button class="glow" id="hug">Send Me a Hug</button>
+    <div id="hugMsg" class="glass hidden"><div class="hugemoji">🤗</div><p class="script">Distance may stop me from holding your hand today, but it can never stop me from loving you.</p><p>Kaash aaj tumhare paas hota, tumhe hug karta aur tumhare saath tumhara birthday celebrate karta. Filhaal, meri taraf se ye chhoti si duniya sirf tumhare liye.</p></div>
+    <button class="egg" data-msg="Miles apart, but always close to my heart." style="left:6%;top:12%">♡</button>
+  </section>
+
+  <section class="scene" id="reasons">
+    <h2>19 Reasons You Are Special</h2>
+    <p class="soft" id="rcount">0 of 19 unlocked</p>
+    <div class="cards" id="cards"></div>
+    <button class="egg" data-msg="Kuchu Puchu, smile please!" style="right:5%;bottom:6%">♡</button>
+  </section>
+
+  <section class="scene" id="cake">
+    <h2>Make a Wish</h2>
+    <p class="script" id="wishTxt">Close your eyes, Madam Ji. Make a wish.</p>
+    <svg id="cakeSvg" viewBox="0 0 300 300" class="cake" aria-label="Birthday cake">
+      <ellipse cx="150" cy="268" rx="125" ry="16" fill="#000" opacity=".3"/>
+      <rect x="40" y="190" width="220" height="76" rx="14" fill="#f8e7d6"/><path d="M40 205q18 16 36 0t36 0 36 0 36 0 36 0 40 0v-15H40z" fill="#ff9ec4"/>
+      <text x="150" y="245" text-anchor="middle" font-family="Dancing Script,cursive" font-size="26" fill="#b0396b">Abhilasha</text>
+      <rect x="82" y="132" width="136" height="60" rx="12" fill="#ffd7e6"/><path d="M82 146q17 14 34 0t34 0 34 0 34 0v-14H82z" fill="#fff8ee"/>
+      <text x="150" y="176" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" font-weight="600" fill="#b8892d">19</text>
+      <g transform="translate(150 128)"><g fill="#fff4f8" stroke="#f3a7c6" stroke-width="1"><ellipse rx="9" ry="22" transform="rotate(-50) translate(0 -14)"/><ellipse rx="9" ry="22" transform="rotate(50) translate(0 -14)"/><ellipse rx="9" ry="24" transform="rotate(-18) translate(0 -14)"/><ellipse rx="9" ry="24" transform="rotate(18) translate(0 -14)"/><ellipse rx="9" ry="26" transform="translate(0 -14)"/></g><circle r="3.5" fill="#e3b04b"/><circle cx="-8" cy="-12" r="2" fill="#e3b04b"/><circle cx="8" cy="-12" r="2" fill="#e3b04b"/></g>
+      <g fill="#e3b04b"><circle cx="60" cy="200" r="3"/><circle cx="240" cy="200" r="3"/><circle cx="100" cy="150" r="2.5"/><circle cx="200" cy="150" r="2.5"/></g>
+      <g id="candles"><g transform="translate(126 96)"><rect x="-3" y="0" width="6" height="30" rx="2" fill="#ffe3ef"/><path class="flame" d="M0-18q-8 10 0 18q8-8 0-18z" fill="#ffc94d"/></g><g transform="translate(174 96)"><rect x="-3" y="0" width="6" height="30" rx="2" fill="#ffe3ef"/><path class="flame" d="M0-18q-8 10 0 18q8-8 0-18z" fill="#ffc94d"/></g></g>
+    </svg>
+    <div class="row"><button class="glow" id="blow">Blow the Candles</button><button class="glow hidden" id="cut">Cut Your Birthday Cake</button></div>
+    <h3 class="script big hidden" id="hbd">Happy Birthday, Abhilasha! ♡</h3>
+    <div id="slice" class="glass hidden"><span class="heartbig">♥</span><p class="script">The sweetest thing here isn't the cake. It's you, Bacchaa.</p></div>
+  </section>
+
+  <section class="scene" id="future">
+    <h2>Memories Yet to Be Made</h2>
+    <p class="soft">Dreams, not memories. Scenes I can't wait to live with you.</p>
+    <div class="dreams" id="dreams"></div>
+    <div class="seq" id="futLines"><p>One day, we won't have to miss each other through a screen.</p><p>One day, these virtual hugs will become real.</p><p>Until then, let's keep choosing each other, one day at a time.</p></div>
+  </section>
+
+  <section class="scene" id="shayari">
+    <p class="shay">Door hokar bhi tum mere paas ho,<br>Meri har khushi ka ek khoobsurat ehsaas ho,<br>Faasle toh bas shehron ke darmiyaan hain,<br>Mere dil mein toh har pal tum hi khaas ho.</p>
+    <p class="script big">Happy Birthday, meri Jaan. ♡</p>
+  </section>
+
+  <section class="scene" id="letter">
+    <h2>A Letter, Just for You</h2>
+    <button id="env" class="env" aria-expanded="false"><span class="to">To: My Kuchu Puchu</span><span class="from">From: Your Ronit</span><span class="seal">♥</span></button>
+    <article id="paper" class="paper hidden">
+      <h3>Dear Abhilasha,</h3>
+      <p>Happy 19th Birthday, meri Jaan!</p>
+      <p>Kabhi socha nahi tha ki 1 September 2021 ko school mein jis ladki ko pehli baar dekha tha, wahi ek din meri zindagi ka itna khoobsurat hissa ban jayegi.</p>
+      <p>2021 se 2026 tak ka safar mere liye bahut special hai. Pehli baar tumhe dekhna, apni feelings batana, tumse baat karna aur phir 25 August ko tumhara YES kehna — ye sab mere liye hamesha special rahega.</p>
+      <p>Aaj tumhara birthday hai aur kaash main tumhare paas hota. Tumhare liye cake laata, tumhe tight hug karta aur tumhari smile ko saamne se dekhta.</p>
+      <p>Long distance easy nahi hota, lekin tumse baat karna, tumhari notification dekhna aur tumhare saath chhote-chhote moments share karna mere din ko special bana deta hai.</p>
+      <p>Main chahta hoon ki tum apni life mein bahut aage badho, apne saare dreams achieve karo aur hamesha khush raho.</p>
+      <p>Main tumhari achievements celebrate karna chahta hoon, tumhare difficult days mein tumhara saath dena chahta hoon aur tumhare saath bahut saari beautiful memories banana chahta hoon.</p>
+      <p>Aaj main physically tumhare paas nahi hoon, isliye maine apni skills aur feelings se tumhare liye ye chhoti si digital duniya banayi hai.</p>
+      <p>Ye sirf ek website nahi hai. Ye hamari kahani ka ek khoobsurat chapter hai.</p>
+      <p>Happy Birthday, Bbu.<br>Happy Birthday, Madam Ji.<br>Happy Birthday, meri Kuchu Puchu.</p>
+      <p>I love you, Abhilasha. ♡</p>
+      <p class="sign"><b>Yours lovingly,<br>Ronit</b></p>
+    </article>
+    <button class="egg" data-msg="Madam Ji, you are my favourite person." style="left:8%;bottom:8%">♡</button>
+  </section>
+
+  <section class="scene" id="gift">
+    <h2>One Last Gift</h2>
+    <button id="box" class="box" aria-label="Open the gift box"><span class="lid"></span><span class="body"></span><span class="rib v"></span></button>
+    <div id="giftOut" class="glow-out hidden">
+      <div class="gl">
+        <div class="heartbig">♥</div>
+        <div class="portrait sm"><img data-photo="1" alt="Abhilasha"></div>
+        <div class="coupons"><div class="glass">💐 A virtual bouquet</div><div class="glass">🤗 Coupon: one real hug</div><div class="glass">💋 Coupon: one kiss</div><div class="glass">🎂 A promise: your next birthday, together</div></div>
+      </div>
+    </div>
+    <p class="script big">Some gifts can be wrapped. Others can only be felt.</p>
+    <button class="egg gold" id="goldEgg" aria-label="A tiny golden heart">♥</button>
+  </section>
+
+  <section class="scene" id="finale">
+    <div class="portrait"><img data-photo="2" alt="Abhilasha"></div>
+    <div class="seq" id="finLines"><p>From classmates in 2021...</p><p>To lovers in 2026...</p><p>From distant cities...</p><p>To hearts that found each other.</p><p>Happy 19th Birthday, Abhilasha.</p><p>Distance is temporary. What we share is special.</p></div>
+    <h2 class="love">I Love You, Meri Kuchu Puchu. ♡</h2>
+    <p class="script">— Your Ronit</p>
+    <button class="glow" id="replay">Replay Our Story</button>
+  </section>
+</main>
+
+<div id="player" class="player">
+  <button id="pp" aria-label="Play or pause music">▶</button>
+  <div class="meta"><span id="song">Jo Tum Mere Ho</span><span class="wave" id="wave"><i></i><i></i><i></i><i></i></span></div>
+  <input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volume">
+  <button id="fs" aria-label="Full screen">⛶</button>
+</div>
+<audio id="aud" loop preload="none"></audio>
+<script src="script.js"></script>
+</body>
+</html>
